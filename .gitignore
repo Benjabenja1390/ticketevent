@@ -1,0 +1,5 @@
+node_modules/
+.env
+db/tickets.db
+db/tickets.db-wal
+db/tickets.db-shm
