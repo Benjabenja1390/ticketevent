@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paiement — EventTickets</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="/">Event<span>Tickets</span></a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card-form">
+      <h2>Paiement</h2>
+      <div class="event-meta mb">
+        <div><%= event.name %></div>
+        <div><%= qty %> billet(s) × <%= event.price.toFixed(2) %> €</div>
+        <div class="mt"><strong>Total : <%= (event.price * qty).toFixed(2) %> €</strong></div>
+      </div>
+
+      <form id="paymentForm" method="POST" action="/checkout/<%= event.id %>">
+        <input type="hidden" name="quantity" value="<%= qty %>">
+
+        <div class="field">
+          <label for="buyerName">Nom complet</label>
+          <input type="text" id="buyerName" name="buyer_name" placeholder="Jean Dupont" required>
+        </div>
+
+        <div class="field">
+          <label for="buyerEmail">Adresse email</label>
+          <input type="email" id="buyerEmail" name="buyer_email" placeholder="jean.dupont@email.com" required>
+        </div>
+
+        <hr style="border-color: var(--border); margin: 24px 0;">
+
+        <div class="field">
+          <label for="cardNumber">Numéro de carte</label>
+          <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" inputmode="numeric" required>
+          <div class="error-text" id="errCardNumber">Numéro de carte invalide (16 chiffres requis).</div>
+        </div>
+
+        <div class="field">
+          <label for="cardName">Nom sur la carte</label>
+          <input type="text" id="cardName" placeholder="J. DUPONT" required>
+          <div class="error-text" id="errCardName">Veuillez saisir le nom figurant sur la carte.</div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cardExpiry">Expiration</label>
+            <input type="text" id="cardExpiry" placeholder="MM/AA" required>
+            <div class="error-text" id="errCardExpiry">Date d'expiration invalide.</div>
+          </div>
+          <div class="field">
+            <label for="cardCvc">CVC</label>
+            <input type="text" id="cardCvc" placeholder="123" inputmode="numeric" required>
+            <div class="error-text" id="errCardCvc">CVC invalide (3 chiffres).</div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn block mt">Payer <%= (event.price * qty).toFixed(2) %> €</button>
+        <p style="color: var(--muted); font-size: 12px; text-align:center; margin-top: 14px;">
+          🔒 Paiement fictif à des fins de démonstration. Aucune vraie transaction n'est effectuée.
+        </p>
+      </form>
+    </div>
+  </main>
+
+  <div class="spinner-overlay" id="spinnerOverlay">
+    <div class="spinner"></div>
+    <div>Traitement du paiement en cours…</div>
+  </div>
+
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billet — <%= ticket.event_name %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container">
+      <a class="logo" href="/">Event<span>Tickets</span></a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="ticket-card">
+      <div class="badge <%= ticket.status %>"><%= ticket.status.replace('_', ' ') %></div>
+      <h3><%= ticket.event_name %></h3>
+      <div class="event-meta">
+        <div>📅 <%= ticket.event_date %></div>
+        <div>📍 <%= ticket.location %></div>
+        <div>👤 <%= ticket.buyer_name %></div>
+      </div>
+      <div class="qr-wrap">
+        <img src="<%= ticket.qrDataUrl %>" alt="QR code du billet">
+      </div>
+      <div class="ticket-id">ID: <%= ticket.id %></div>
+      <button class="btn mt no-print" onclick="window.print()">🖨️ Imprimer / Enregistrer en PDF</button>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340">
+<defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#00d2d3"/><stop offset="100%" stop-color="#01a3a4"/>
+</linearGradient></defs>
+<rect width="600" height="340" fill="url(#g3)"/>
+<rect x="420" y="40" width="120" height="120" rx="16" fill="rgba(255,255,255,0.2)"/>
+<rect x="60" y="200" width="90" height="90" rx="14" fill="rgba(255,255,255,0.15)"/>
+<text x="50%" y="52%" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#fff" font-weight="700">Salon des Arts Numériques</text>
+</svg>

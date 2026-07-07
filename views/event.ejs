@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= event.name %> — EventTickets</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="/">Event<span>Tickets</span></a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card-form">
+      <h2><%= event.name %></h2>
+      <div class="event-meta mb">
+        <div>📅 <%= event.event_date %></div>
+        <div>📍 <%= event.location %></div>
+        <div class="mt">Prix unitaire : <strong><%= event.price.toFixed(2) %> €</strong></div>
+      </div>
+
+      <div class="qty-selector">
+        <button type="button" class="qty-btn" id="decreaseBtn">−</button>
+        <div class="qty-value" id="qtyValue">1</div>
+        <button type="button" class="qty-btn" id="increaseBtn">+</button>
+      </div>
+
+      <div class="total-line">
+        <span>Total</span>
+        <span id="totalPrice"><%= event.price.toFixed(2) %> €</span>
+      </div>
+
+      <a class="btn block mt" id="continueBtn" href="/checkout/<%= event.id %>?qty=1">Continuer vers le paiement</a>
+    </div>
+  </main>
+
+  <script>
+    const unitPrice = <%= event.price %>;
+    let qty = 1;
+    const qtyValue = document.getElementById('qtyValue');
+    const totalPrice = document.getElementById('totalPrice');
+    const continueBtn = document.getElementById('continueBtn');
+
+    function update() {
+      qtyValue.textContent = qty;
+      totalPrice.textContent = (unitPrice * qty).toFixed(2) + ' €';
+      continueBtn.href = '/checkout/<%= event.id %>?qty=' + qty;
+    }
+
+    document.getElementById('increaseBtn').addEventListener('click', () => {
+      if (qty < 10) { qty++; update(); }
+    });
+    document.getElementById('decreaseBtn').addEventListener('click', () => {
+      if (qty > 1) { qty--; update(); }
+    });
+  </script>
+</body>
+</html>

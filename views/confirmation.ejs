@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmation — EventTickets</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container">
+      <a class="logo" href="/">Event<span>Tickets</span></a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="center">✅ Paiement confirmé — Vos billets sont prêts</h2>
+
+    <div class="email-note">
+      📧 Un email de confirmation a été envoyé à <strong><%= email %></strong> (simulation — aucun email réel n'a été envoyé).
+    </div>
+
+    <% tickets.forEach(function(t) { %>
+      <div class="ticket-card">
+        <div class="badge <%= t.status %>"><%= t.status.replace('_', ' ') %></div>
+        <h3><%= t.event_name %></h3>
+        <div class="event-meta">
+          <div>📅 <%= t.event_date %></div>
+          <div>📍 <%= t.location %></div>
+          <div>👤 <%= t.buyer_name %></div>
+        </div>
+        <div class="qr-wrap">
+          <img src="<%= t.qrDataUrl %>" alt="QR code du billet">
+        </div>
+        <div class="ticket-id">ID: <%= t.id %></div>
+        <div class="mt no-print">
+          <a class="btn secondary" href="/ticket/<%= t.id %>" target="_blank">Ouvrir / Imprimer ce billet</a>
+        </div>
+      </div>
+    <% }) %>
+
+    <div class="center no-print" style="margin: 40px 0;">
+      <a class="btn" href="/">Retour à l'accueil</a>
+    </div>
+  </main>
+</body>
+</html>

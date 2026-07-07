@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — EventTickets</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container admin-header">
+      <a class="logo" href="/">Event<span>Tickets</span></a>
+      <a class="btn secondary" href="/admin/logout">Se déconnecter</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="stat-cards">
+      <div class="stat-card">
+        <div class="value" id="counterValue"><%= validatedCount %></div>
+        <div class="label">Entrées validées</div>
+      </div>
+      <div class="stat-card">
+        <div class="value" id="totalValue"><%= tickets.length %></div>
+        <div class="label">Billets au total</div>
+      </div>
+    </div>
+
+    <div class="scan-panel">
+      <h3>📷 Scanner un billet</h3>
+      <div id="reader"></div>
+
+      <div class="manual-entry">
+        <input type="text" id="manualId" placeholder="Ou saisissez l'ID du billet manuellement...">
+        <button class="btn secondary" id="manualBtn">Vérifier</button>
+      </div>
+
+      <div class="scan-result" id="scanResult"></div>
+    </div>
+
+    <h3>📋 Liste des billets</h3>
+    <table class="ticket-table">
+      <thead>
+        <tr>
+          <th>Événement</th>
+          <th>Acheteur</th>
+          <th>Statut</th>
+          <th>Achat</th>
+          <th>Entrée</th>
+          <th>ID</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% tickets.forEach(function(t) { %>
+          <tr>
+            <td><%= t.event_name %></td>
+            <td><%= t.buyer_name %></td>
+            <td><span class="badge <%= t.status %>"><%= t.status.replace('_', ' ') %></span></td>
+            <td><%= t.purchase_date %></td>
+            <td><%= t.entry_date || '—' %></td>
+            <td class="ticket-id"><%= t.id.slice(0, 8) %>…</td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </main>
+
+  <script src="/js/scanner.js"></script>
+</body>
+</html>

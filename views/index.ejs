@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventTickets — Billetterie</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="logo">Event<span>Tickets</span></div>
+      <div class="subtitle">Réservez vos billets en quelques clics</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid-events">
+      <% events.forEach(function(ev) { %>
+        <div class="event-card">
+          <img src="<%= ev.image %>" alt="<%= ev.name %>">
+          <div class="event-card-body">
+            <h3><%= ev.name %></h3>
+            <div class="event-meta">
+              <div>📅 <%= ev.event_date %></div>
+              <div>📍 <%= ev.location %></div>
+            </div>
+            <div class="price-tag"><%= ev.price.toFixed(2) %> €</div>
+            <a class="btn block" href="/event/<%= ev.id %>">Réserver</a>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </main>
+</body>
+</html>
